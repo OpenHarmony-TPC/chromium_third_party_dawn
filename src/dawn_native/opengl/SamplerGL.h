@@ -25,7 +25,7 @@ namespace dawn_native { namespace opengl {
 
     class Sampler : public SamplerBase {
       public:
-        Sampler(Device* device, const dawn::SamplerDescriptor* descriptor);
+        Sampler(Device* device, const SamplerDescriptor* descriptor);
 
         GLuint GetHandle() const;
 
