@@ -13,10 +13,20 @@
 // limitations under the License.
 
 #include "dawn_wire/client/Client.h"
+#include "dawn_wire/client/Device.h"
 
 namespace dawn_wire { namespace client {
 
-    Client::Client(Device* device) : mDevice(device) {
+    Client::Client(dawnProcTable* procs, dawnDevice* device, CommandSerializer* serializer)
+        : ClientBase(),
+          mDevice(DeviceAllocator().New(this)->object.get()),
+          mSerializer(serializer) {
+        *device = reinterpret_cast<dawnDeviceImpl*>(mDevice);
+        *procs = client::GetProcs();
+    }
+
+    Client::~Client() {
+        DeviceAllocator().Free(mDevice);
     }
 
 }}  // namespace dawn_wire::client
