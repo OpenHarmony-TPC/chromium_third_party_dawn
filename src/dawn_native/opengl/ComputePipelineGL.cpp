@@ -23,11 +23,11 @@ namespace dawn_native { namespace opengl {
         PerStage<const ShaderModule*> modules(nullptr);
         modules[dawn::ShaderStage::Compute] = ToBackend(descriptor->computeStage->module);
 
-        PipelineGL::Initialize(ToBackend(descriptor->layout), modules);
+        PipelineGL::Initialize(device->gl, ToBackend(descriptor->layout), modules);
     }
 
     void ComputePipeline::ApplyNow() {
-        PipelineGL::ApplyNow();
+        PipelineGL::ApplyNow(ToBackend(GetDevice())->gl);
     }
 
 }}  // namespace dawn_native::opengl
