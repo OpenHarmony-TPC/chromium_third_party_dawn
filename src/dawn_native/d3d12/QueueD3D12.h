@@ -17,6 +17,7 @@
 
 #include "dawn_native/Queue.h"
 
+#include "dawn_native/d3d12/CommandRecordingContext.h"
 #include "dawn_native/d3d12/d3d12_platform.h"
 
 namespace dawn_native { namespace d3d12 {
@@ -31,7 +32,7 @@ namespace dawn_native { namespace d3d12 {
       private:
         MaybeError SubmitImpl(uint32_t commandCount, CommandBufferBase* const* commands) override;
 
-        ComPtr<ID3D12GraphicsCommandList> mCommandList;
+        CommandRecordingContext mCommandContext;
     };
 
 }}  // namespace dawn_native::d3d12
