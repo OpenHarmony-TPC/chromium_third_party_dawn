@@ -18,48 +18,6 @@ import("${dawn_root}/generator/dawn_generator.gni")
 import("${dawn_root}/scripts/dawn_component.gni")
 
 ###############################################################################
-# Dawn headers
-###############################################################################
-
-dawn_json_generator("headers_gen") {
-  target = "headers"
-  outputs = [
-    "src/include/dawn/dawn_proc_table.h",
-    "src/include/dawn/webgpu.h",
-  ]
-}
-
-source_set("headers") {
-  all_dependent_configs = [ "${dawn_root}/src/dawn/common:public_include_dirs" ]
-  public_deps = [ ":headers_gen" ]
-
-  sources = get_target_outputs(":headers_gen")
-  sources += [ "${dawn_root}/src/include/dawn/dawn_wsi.h" ]
-}
-
-###############################################################################
-# Dawn C++ headers
-###############################################################################
-
-dawn_json_generator("cpp_headers_gen") {
-  target = "cpp_headers"
-  outputs = [
-    "src/include/dawn/webgpu_cpp.h",
-    "src/include/dawn/webgpu_cpp_print.h",
-  ]
-}
-
-source_set("cpp_headers") {
-  public_deps = [
-    ":cpp_headers_gen",
-    ":headers",
-  ]
-
-  sources = get_target_outputs(":cpp_headers_gen")
-  sources += [ "${dawn_root}/src/include/dawn/EnumClassBitmasks.h" ]
-}
-
-###############################################################################
 # Dawn C++ wrapper
 ###############################################################################
 
@@ -71,7 +29,7 @@ dawn_json_generator("cpp_gen") {
 source_set("cpp") {
   deps = [
     ":cpp_gen",
-    ":cpp_headers",
+    "${dawn_root}/include/dawn:cpp_headers",
   ]
   sources = get_target_outputs(":cpp_gen")
 }
@@ -91,12 +49,12 @@ dawn_json_generator("proc_gen") {
 dawn_component("proc") {
   DEFINE_PREFIX = "WGPU"
 
-  public_deps = [ ":headers" ]
+  public_deps = [ "${dawn_root}/include/dawn:headers" ]
   deps = [ ":proc_gen" ]
   sources = get_target_outputs(":proc_gen")
   sources += [
-    "${dawn_root}/src/include/dawn/dawn_proc.h",
-    "${dawn_root}/src/include/dawn/dawn_thread_dispatch_proc.h",
+    "${dawn_root}/include/dawn/dawn_proc.h",
+    "${dawn_root}/include/dawn/dawn_thread_dispatch_proc.h",
   ]
 }
 
@@ -128,13 +86,13 @@ group("dawncpp") {
   public_deps = [ ":cpp" ]
 }
 group("dawncpp_headers") {
-  public_deps = [ ":cpp_headers" ]
+  public_deps = [ "${dawn_root}/include/dawn:cpp_headers" ]
 }
 group("dawn_proc") {
   public_deps = [ ":proc" ]
 }
 group("dawn_headers") {
-  public_deps = [ ":headers" ]
+  public_deps = [ "${dawn_root}/include/dawn:headers" ]
 }
 group("dawn_cpp") {
   public_deps = [ ":cpp" ]
