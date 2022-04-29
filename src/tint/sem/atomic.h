@@ -54,7 +54,7 @@ class Atomic final : public Castable<Atomic, Type> {
   uint32_t Align() const override;
 
   /// @returns true if constructible as per
-  /// https://gpuweb.github.io/gpuweb/wgsl/#constructible-typesd
+  /// https://gpuweb.github.io/gpuweb/wgsl/#constructible-types
   bool IsConstructible() const override;
 
  private:
