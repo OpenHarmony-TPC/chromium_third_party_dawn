@@ -1,7 +1,7 @@
 #version 310 es
 
 void main_1() {
-  float x_24 = vec3(4.0f, 5.0f, 6.0f).y;
+  float x_24 = 5.0f;
   return;
 }
 
