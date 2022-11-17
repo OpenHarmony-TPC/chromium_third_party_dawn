@@ -4161,6 +4161,7 @@ webgpu:api,operation,rendering,blending:formats:format="rgb10a2unorm"
 webgpu:api,operation,rendering,blending:formats:format="rgba16float"
 webgpu:api,operation,rendering,blending:simple_blend_constant,initial_blend_constant:
 webgpu:api,operation,rendering,blending:simple_blend_constant,setting_blend_constant:
+webgpu:api,operation,rendering,blending:simple_blend_constant,blend_constant_non_inherited:
 webgpu:api,operation,rendering,blending:clamp,blend_factor:
 webgpu:api,operation,rendering,blending:clamp,blend_color:
 webgpu:api,operation,rendering,blending:clamp,blend_result:
