@@ -29464,7 +29464,6 @@ webgpu:shader,execution,expression,call,builtin,textureSampleLevel:depth_2d_coor
 webgpu:shader,execution,expression,call,builtin,textureSampleLevel:depth_array_2d_coords:
 webgpu:shader,execution,expression,call,builtin,textureSampleLevel:depth_3d_coords:texture_type="texture_depth_cube"
 webgpu:shader,execution,expression,call,builtin,textureSampleLevel:depth_3d_coords:texture_type="texture_depth_cube_array"
-webgpu:shader,execution,expression,call,builtin,textureSampleLevel:external:
 webgpu:shader,execution,expression,call,builtin,textureStore:store_1d_coords:format="rgba8unorm"
 webgpu:shader,execution,expression,call,builtin,textureStore:store_1d_coords:format="rgba8snorm"
 webgpu:shader,execution,expression,call,builtin,textureStore:store_1d_coords:format="rgba8uint"
