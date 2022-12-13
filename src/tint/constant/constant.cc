@@ -14,6 +14,8 @@
 
 #include "src/tint/constant/constant.h"
 
+TINT_INSTANTIATE_TYPEINFO(tint::constant::Constant);
+
 namespace tint::constant {
 
 Constant::Constant() = default;
