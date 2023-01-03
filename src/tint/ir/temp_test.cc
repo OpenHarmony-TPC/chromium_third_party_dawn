@@ -34,7 +34,7 @@ TEST_F(IR_TempTest, id) {
     EXPECT_EQ(4u, val->AsId());
 
     val->ToString(str, program->Symbols());
-    EXPECT_EQ("%4", str.str());
+    EXPECT_EQ("%4 (i32)", str.str());
 }
 
 }  // namespace
