@@ -3045,6 +3045,14 @@ webgpu:api,operation,render_pipeline,culling_tests:culling:frontFace="ccw";cullM
 webgpu:api,operation,render_pipeline,culling_tests:culling:frontFace="cw";cullMode="none"
 webgpu:api,operation,render_pipeline,culling_tests:culling:frontFace="cw";cullMode="front"
 webgpu:api,operation,render_pipeline,culling_tests:culling:frontFace="cw";cullMode="back"
+webgpu:api,operation,render_pipeline,overrides:basic:isAsync=true
+webgpu:api,operation,render_pipeline,overrides:basic:isAsync=false
+webgpu:api,operation,render_pipeline,overrides:precision:isAsync=true
+webgpu:api,operation,render_pipeline,overrides:precision:isAsync=false
+webgpu:api,operation,render_pipeline,overrides:shared_shader_module:isAsync=true
+webgpu:api,operation,render_pipeline,overrides:shared_shader_module:isAsync=false
+webgpu:api,operation,render_pipeline,overrides:multi_entry_points:isAsync=true
+webgpu:api,operation,render_pipeline,overrides:multi_entry_points:isAsync=false
 webgpu:api,operation,render_pipeline,pipeline_output_targets:color,attachments:format="r8unorm"
 webgpu:api,operation,render_pipeline,pipeline_output_targets:color,attachments:format="r8uint"
 webgpu:api,operation,render_pipeline,pipeline_output_targets:color,attachments:format="r8sint"
@@ -6313,6 +6321,7 @@ webgpu:api,validation,buffer,mapping:mapAsync,sizeUnspecifiedOOB:
 webgpu:api,validation,buffer,mapping:mapAsync,offsetAndSizeAlignment:
 webgpu:api,validation,buffer,mapping:mapAsync,offsetAndSizeOOB:
 webgpu:api,validation,buffer,mapping:mapAsync,earlyRejection:
+webgpu:api,validation,buffer,mapping:mapAsync,abort_over_invalid_error:
 webgpu:api,validation,buffer,mapping:getMappedRange,state,mapped:
 webgpu:api,validation,buffer,mapping:getMappedRange,state,mappedAtCreation:
 webgpu:api,validation,buffer,mapping:getMappedRange,state,invalid_mappedAtCreation:
@@ -16254,6 +16263,8 @@ webgpu:api,validation,getBindGroupLayout:index_range,auto_layout:index=2
 webgpu:api,validation,getBindGroupLayout:index_range,auto_layout:index=3
 webgpu:api,validation,getBindGroupLayout:index_range,auto_layout:index=4
 webgpu:api,validation,getBindGroupLayout:index_range,auto_layout:index=5
+webgpu:api,validation,getBindGroupLayout:unique_js_object,auto_layout:
+webgpu:api,validation,getBindGroupLayout:unique_js_object,explicit_layout:
 webgpu:api,validation,image_copy,buffer_related:buffer_state:method="CopyB2T";state="valid"
 webgpu:api,validation,image_copy,buffer_related:buffer_state:method="CopyB2T";state="invalid"
 webgpu:api,validation,image_copy,buffer_related:buffer_state:method="CopyB2T";state="destroyed"
