@@ -28,9 +28,9 @@ TEST_F(BuilderTest, Discard) {
 
     spirv::Builder& b = Build();
 
-    b.push_function(Function{});
+    b.PushFunctionForTesting();
     EXPECT_TRUE(b.GenerateStatement(stmt)) << b.error();
-    EXPECT_EQ(DumpInstructions(b.functions()[0].instructions()), R"(OpKill
+    EXPECT_EQ(DumpInstructions(b.CurrentFunction().instructions()), R"(OpKill
 )");
 }
 
