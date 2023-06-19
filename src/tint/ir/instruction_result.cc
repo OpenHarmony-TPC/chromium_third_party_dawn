@@ -27,4 +27,9 @@ InstructionResult::InstructionResult(const type::Type* type) : type_(type) {
 
 InstructionResult::~InstructionResult() = default;
 
+void InstructionResult::Destroy() {
+    TINT_ASSERT(IR, source_ == nullptr);
+    Base::Destroy();
+}
+
 }  // namespace tint::ir
