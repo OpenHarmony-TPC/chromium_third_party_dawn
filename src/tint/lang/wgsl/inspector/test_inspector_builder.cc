@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "gtest/gtest.h"
+#include "src/tint/lang/wgsl/resolver/resolve.h"
 
 namespace tint::inspector {
 
@@ -351,7 +352,7 @@ Inspector& InspectorBuilder::Build() {
     if (inspector_) {
         return *inspector_;
     }
-    program_ = std::make_unique<Program>(std::move(*this));
+    program_ = std::make_unique<Program>(resolver::Resolve(*this));
     [&] { ASSERT_TRUE(program_->IsValid()) << program_->Diagnostics().str(); }();
     inspector_ = std::make_unique<Inspector>(program_.get());
     return *inspector_;
