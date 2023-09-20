@@ -1,5 +1,3 @@
-SKIP: FAILED
-
 enable chromium_experimental_subgroups;
 
 fn subgroupBroadcast_1d79c7() {
