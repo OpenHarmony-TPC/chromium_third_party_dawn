@@ -31,6 +31,7 @@ webgpu:api,operation,adapter,requestDevice:limits,supported:limit="maxTextureDim
 webgpu:api,operation,adapter,requestDevice:limits,supported:limit="maxTextureDimension3D"
 webgpu:api,operation,adapter,requestDevice:limits,supported:limit="maxTextureArrayLayers"
 webgpu:api,operation,adapter,requestDevice:limits,supported:limit="maxBindGroups"
+webgpu:api,operation,adapter,requestDevice:limits,supported:limit="maxBindGroupsPlusVertexBuffers"
 webgpu:api,operation,adapter,requestDevice:limits,supported:limit="maxBindingsPerBindGroup"
 webgpu:api,operation,adapter,requestDevice:limits,supported:limit="maxDynamicUniformBuffersPerPipelineLayout"
 webgpu:api,operation,adapter,requestDevice:limits,supported:limit="maxDynamicStorageBuffersPerPipelineLayout"
@@ -62,6 +63,7 @@ webgpu:api,operation,adapter,requestDevice:limit,better_than_supported:limit="ma
 webgpu:api,operation,adapter,requestDevice:limit,better_than_supported:limit="maxTextureDimension3D"
 webgpu:api,operation,adapter,requestDevice:limit,better_than_supported:limit="maxTextureArrayLayers"
 webgpu:api,operation,adapter,requestDevice:limit,better_than_supported:limit="maxBindGroups"
+webgpu:api,operation,adapter,requestDevice:limit,better_than_supported:limit="maxBindGroupsPlusVertexBuffers"
 webgpu:api,operation,adapter,requestDevice:limit,better_than_supported:limit="maxBindingsPerBindGroup"
 webgpu:api,operation,adapter,requestDevice:limit,better_than_supported:limit="maxDynamicUniformBuffersPerPipelineLayout"
 webgpu:api,operation,adapter,requestDevice:limit,better_than_supported:limit="maxDynamicStorageBuffersPerPipelineLayout"
@@ -93,6 +95,7 @@ webgpu:api,operation,adapter,requestDevice:limit,worse_than_default:limit="maxTe
 webgpu:api,operation,adapter,requestDevice:limit,worse_than_default:limit="maxTextureDimension3D"
 webgpu:api,operation,adapter,requestDevice:limit,worse_than_default:limit="maxTextureArrayLayers"
 webgpu:api,operation,adapter,requestDevice:limit,worse_than_default:limit="maxBindGroups"
+webgpu:api,operation,adapter,requestDevice:limit,worse_than_default:limit="maxBindGroupsPlusVertexBuffers"
 webgpu:api,operation,adapter,requestDevice:limit,worse_than_default:limit="maxBindingsPerBindGroup"
 webgpu:api,operation,adapter,requestDevice:limit,worse_than_default:limit="maxDynamicUniformBuffersPerPipelineLayout"
 webgpu:api,operation,adapter,requestDevice:limit,worse_than_default:limit="maxDynamicStorageBuffersPerPipelineLayout"
@@ -7949,10 +7952,13 @@ webgpu:api,validation,capability_checks,features,texture_formats:canvas_configur
 webgpu:api,validation,capability_checks,features,texture_formats:canvas_configuration_view_formats:viewFormats=["bc1-rgba-unorm","bgra8unorm"];canvasType="onscreen";enable_required_feature=false
 webgpu:api,validation,capability_checks,features,texture_formats:canvas_configuration_view_formats:viewFormats=["bc1-rgba-unorm","bgra8unorm"];canvasType="offscreen";enable_required_feature=true
 webgpu:api,validation,capability_checks,features,texture_formats:canvas_configuration_view_formats:viewFormats=["bc1-rgba-unorm","bgra8unorm"];canvasType="offscreen";enable_required_feature=false
-webgpu:api,validation,capability_checks,features,texture_formats:depth_stencil_state:format="depth32float-stencil8";enable_required_feature=true
-webgpu:api,validation,capability_checks,features,texture_formats:depth_stencil_state:format="depth32float-stencil8";enable_required_feature=false
+webgpu:api,validation,capability_checks,features,texture_formats:depth_stencil_state:isAsync=false;format="depth32float-stencil8";enable_required_feature=true
+webgpu:api,validation,capability_checks,features,texture_formats:depth_stencil_state:isAsync=false;format="depth32float-stencil8";enable_required_feature=false
+webgpu:api,validation,capability_checks,features,texture_formats:depth_stencil_state:isAsync=true;format="depth32float-stencil8";enable_required_feature=true
+webgpu:api,validation,capability_checks,features,texture_formats:depth_stencil_state:isAsync=true;format="depth32float-stencil8";enable_required_feature=false
 webgpu:api,validation,capability_checks,features,texture_formats:render_bundle_encoder_descriptor_depth_stencil_format:format="depth32float-stencil8";enable_required_feature=true
 webgpu:api,validation,capability_checks,features,texture_formats:render_bundle_encoder_descriptor_depth_stencil_format:format="depth32float-stencil8";enable_required_feature=false
+webgpu:api,validation,capability_checks,features,texture_formats:check_capability_guarantees:
 webgpu:api,validation,capability_checks,limits,maxBindGroups:createPipelineLayout,at_over:limitTest="atDefault";testValueName="atLimit"
 webgpu:api,validation,capability_checks,limits,maxBindGroups:createPipelineLayout,at_over:limitTest="atDefault";testValueName="overLimit"
 webgpu:api,validation,capability_checks,limits,maxBindGroups:createPipelineLayout,at_over:limitTest="underDefault";testValueName="atLimit"
@@ -8053,6 +8059,7 @@ webgpu:api,validation,capability_checks,limits,maxBindGroups:setBindGroup,at_ove
 webgpu:api,validation,capability_checks,limits,maxBindGroups:setBindGroup,at_over:limitTest="overMaximum";testValueName="overLimit";encoderType="compute"
 webgpu:api,validation,capability_checks,limits,maxBindGroups:setBindGroup,at_over:limitTest="overMaximum";testValueName="overLimit";encoderType="render"
 webgpu:api,validation,capability_checks,limits,maxBindGroups:setBindGroup,at_over:limitTest="overMaximum";testValueName="overLimit";encoderType="renderBundle"
+webgpu:api,validation,capability_checks,limits,maxBindGroups:validate,maxBindGroupsPlusVertexBuffers:
 webgpu:api,validation,capability_checks,limits,maxBindingsPerBindGroup:createBindGroupLayout,at_over:limitTest="atDefault";testValueName="atLimit"
 webgpu:api,validation,capability_checks,limits,maxBindingsPerBindGroup:createBindGroupLayout,at_over:limitTest="atDefault";testValueName="overLimit"
 webgpu:api,validation,capability_checks,limits,maxBindingsPerBindGroup:createBindGroupLayout,at_over:limitTest="underDefault";testValueName="atLimit"
@@ -8616,6 +8623,7 @@ webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeX:createCo
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeX:createComputePipeline,at_over:limitTest="overMaximum";testValueName="atLimit";async=true
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeX:createComputePipeline,at_over:limitTest="overMaximum";testValueName="overLimit";async=false
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeX:createComputePipeline,at_over:limitTest="overMaximum";testValueName="overLimit";async=true
+webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeX:validate,maxComputeInvocationsPerWorkgroup:
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeY:createComputePipeline,at_over:limitTest="atDefault";testValueName="atLimit";async=false
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeY:createComputePipeline,at_over:limitTest="atDefault";testValueName="atLimit";async=true
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeY:createComputePipeline,at_over:limitTest="atDefault";testValueName="overLimit";async=false
@@ -8636,6 +8644,7 @@ webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeY:createCo
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeY:createComputePipeline,at_over:limitTest="overMaximum";testValueName="atLimit";async=true
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeY:createComputePipeline,at_over:limitTest="overMaximum";testValueName="overLimit";async=false
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeY:createComputePipeline,at_over:limitTest="overMaximum";testValueName="overLimit";async=true
+webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeY:validate,maxComputeInvocationsPerWorkgroup:
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeZ:createComputePipeline,at_over:limitTest="atDefault";testValueName="atLimit";async=false
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeZ:createComputePipeline,at_over:limitTest="atDefault";testValueName="atLimit";async=true
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeZ:createComputePipeline,at_over:limitTest="atDefault";testValueName="overLimit";async=false
@@ -8656,6 +8665,7 @@ webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeZ:createCo
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeZ:createComputePipeline,at_over:limitTest="overMaximum";testValueName="atLimit";async=true
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeZ:createComputePipeline,at_over:limitTest="overMaximum";testValueName="overLimit";async=false
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeZ:createComputePipeline,at_over:limitTest="overMaximum";testValueName="overLimit";async=true
+webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupSizeZ:validate,maxComputeInvocationsPerWorkgroup:
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupStorageSize:createComputePipeline,at_over:limitTest="atDefault";testValueName="atLimit";async=false;wgslType="f16"
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupStorageSize:createComputePipeline,at_over:limitTest="atDefault";testValueName="atLimit";async=false;wgslType="vec2%3Cf16%3E"
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupStorageSize:createComputePipeline,at_over:limitTest="atDefault";testValueName="atLimit";async=false;wgslType="vec3%3Cf16%3E"
@@ -9456,6 +9466,7 @@ webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupsPerDimension:
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupsPerDimension:dispatchWorkgroups,at_over:limitTest="overMaximum";testValueName="overLimit";pipelineType="createComputePipelineAsync";axis=0
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupsPerDimension:dispatchWorkgroups,at_over:limitTest="overMaximum";testValueName="overLimit";pipelineType="createComputePipelineAsync";axis=1
 webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupsPerDimension:dispatchWorkgroups,at_over:limitTest="overMaximum";testValueName="overLimit";pipelineType="createComputePipelineAsync";axis=2
+webgpu:api,validation,capability_checks,limits,maxComputeWorkgroupsPerDimension:validate:
 webgpu:api,validation,capability_checks,limits,maxDynamicStorageBuffersPerPipelineLayout:createBindGroupLayout,at_over:limitTest="atDefault";testValueName="atLimit";visibility=2
 webgpu:api,validation,capability_checks,limits,maxDynamicStorageBuffersPerPipelineLayout:createBindGroupLayout,at_over:limitTest="atDefault";testValueName="atLimit";visibility=4
 webgpu:api,validation,capability_checks,limits,maxDynamicStorageBuffersPerPipelineLayout:createBindGroupLayout,at_over:limitTest="atDefault";testValueName="atLimit";visibility=6
@@ -12276,6 +12287,7 @@ webgpu:api,validation,capability_checks,limits,maxStorageBufferBindingSize:creat
 webgpu:api,validation,capability_checks,limits,maxStorageBufferBindingSize:createBindGroup,at_over:limitTest="overMaximum";testValueName="atLimit";bufferPart="biggerBufferWithOffset"
 webgpu:api,validation,capability_checks,limits,maxStorageBufferBindingSize:createBindGroup,at_over:limitTest="overMaximum";testValueName="overLimit";bufferPart="wholeBuffer"
 webgpu:api,validation,capability_checks,limits,maxStorageBufferBindingSize:createBindGroup,at_over:limitTest="overMaximum";testValueName="overLimit";bufferPart="biggerBufferWithOffset"
+webgpu:api,validation,capability_checks,limits,maxStorageBufferBindingSize:validate:
 webgpu:api,validation,capability_checks,limits,maxStorageBufferBindingSize:validate,maxBufferSize:
 webgpu:api,validation,capability_checks,limits,maxStorageBuffersPerShaderStage:createBindGroupLayout,at_over:limitTest="atDefault";testValueName="atLimit";visibility=1;type="storage";order="forward"
 webgpu:api,validation,capability_checks,limits,maxStorageBuffersPerShaderStage:createBindGroupLayout,at_over:limitTest="atDefault";testValueName="atLimit";visibility=1;type="storage";order="backward"
@@ -15298,6 +15310,7 @@ webgpu:api,validation,capability_checks,limits,maxVertexBufferArrayStride:create
 webgpu:api,validation,capability_checks,limits,maxVertexBufferArrayStride:createRenderPipeline,at_over:limitTest="overMaximum";testValueName="atLimit";async=true
 webgpu:api,validation,capability_checks,limits,maxVertexBufferArrayStride:createRenderPipeline,at_over:limitTest="overMaximum";testValueName="overLimit";async=false
 webgpu:api,validation,capability_checks,limits,maxVertexBufferArrayStride:createRenderPipeline,at_over:limitTest="overMaximum";testValueName="overLimit";async=true
+webgpu:api,validation,capability_checks,limits,maxVertexBufferArrayStride:validate:
 webgpu:api,validation,capability_checks,limits,maxVertexBuffers:createRenderPipeline,at_over:limitTest="atDefault";testValueName="atLimit";async=false;pipelineType="withoutLocations"
 webgpu:api,validation,capability_checks,limits,maxVertexBuffers:createRenderPipeline,at_over:limitTest="atDefault";testValueName="atLimit";async=false;pipelineType="withLocations"
 webgpu:api,validation,capability_checks,limits,maxVertexBuffers:createRenderPipeline,at_over:limitTest="atDefault";testValueName="atLimit";async=true;pipelineType="withoutLocations"
@@ -15358,6 +15371,7 @@ webgpu:api,validation,capability_checks,limits,maxVertexBuffers:setVertexBuffer,
 webgpu:api,validation,capability_checks,limits,maxVertexBuffers:setVertexBuffer,at_over:limitTest="overMaximum";testValueName="atLimit";encoderType="renderBundle"
 webgpu:api,validation,capability_checks,limits,maxVertexBuffers:setVertexBuffer,at_over:limitTest="overMaximum";testValueName="overLimit";encoderType="render"
 webgpu:api,validation,capability_checks,limits,maxVertexBuffers:setVertexBuffer,at_over:limitTest="overMaximum";testValueName="overLimit";encoderType="renderBundle"
+webgpu:api,validation,capability_checks,limits,maxVertexBuffers:validate,maxBindGroupsPlusVertexBuffers:
 webgpu:api,validation,capability_checks,limits,minStorageBufferOffsetAlignment:createBindGroup,at_over:limitTest="atDefault";testValueName="atLimit"
 webgpu:api,validation,capability_checks,limits,minStorageBufferOffsetAlignment:createBindGroup,at_over:limitTest="atDefault";testValueName="underLimit"
 webgpu:api,validation,capability_checks,limits,minStorageBufferOffsetAlignment:createBindGroup,at_over:limitTest="overDefault";testValueName="atLimit"
