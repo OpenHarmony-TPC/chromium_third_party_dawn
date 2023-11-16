@@ -7232,8 +7232,8 @@ webgpu:api,validation,capability_checks,features,query_types:createQuerySet:type
 webgpu:api,validation,capability_checks,features,query_types:createQuerySet:type="occlusion";featureContainsTimestampQuery=true
 webgpu:api,validation,capability_checks,features,query_types:createQuerySet:type="timestamp";featureContainsTimestampQuery=false
 webgpu:api,validation,capability_checks,features,query_types:createQuerySet:type="timestamp";featureContainsTimestampQuery=true
-webgpu:api,validation,capability_checks,features,query_types:writeTimestamp:featureContainsTimestampQuery=false
-webgpu:api,validation,capability_checks,features,query_types:writeTimestamp:featureContainsTimestampQuery=true
+webgpu:api,validation,capability_checks,features,query_types:timestamp:featureContainsTimestampQuery=false
+webgpu:api,validation,capability_checks,features,query_types:timestamp:featureContainsTimestampQuery=true
 webgpu:api,validation,capability_checks,features,texture_formats:texture_descriptor:format="depth32float-stencil8";enable_required_feature=true
 webgpu:api,validation,capability_checks,features,texture_formats:texture_descriptor:format="depth32float-stencil8";enable_required_feature=false
 webgpu:api,validation,capability_checks,features,texture_formats:texture_descriptor:format="bc1-rgba-unorm";enable_required_feature=true
@@ -22912,10 +22912,10 @@ webgpu:api,validation,encoding,queries,general:occlusion_query,query_type:type="
 webgpu:api,validation,encoding,queries,general:occlusion_query,query_type:type="timestamp"
 webgpu:api,validation,encoding,queries,general:occlusion_query,invalid_query_set:
 webgpu:api,validation,encoding,queries,general:occlusion_query,query_index:
-webgpu:api,validation,encoding,queries,general:timestamp_query,query_type_and_index:type="occlusion"
-webgpu:api,validation,encoding,queries,general:timestamp_query,query_type_and_index:type="timestamp"
-webgpu:api,validation,encoding,queries,general:timestamp_query,invalid_query_set:
-webgpu:api,validation,encoding,queries,general:timestamp_query,device_mismatch:
+webgpu:api,validation,encoding,queries,general:writeTimestamp,query_type_and_index:type="occlusion"
+webgpu:api,validation,encoding,queries,general:writeTimestamp,query_type_and_index:type="timestamp"
+webgpu:api,validation,encoding,queries,general:writeTimestamp,invalid_query_set:
+webgpu:api,validation,encoding,queries,general:writeTimestamp,device_mismatch:
 webgpu:api,validation,encoding,queries,resolveQuerySet:queryset_and_destination_buffer_state:querySetState="valid";destinationState="valid"
 webgpu:api,validation,encoding,queries,resolveQuerySet:queryset_and_destination_buffer_state:querySetState="valid";destinationState="invalid"
 webgpu:api,validation,encoding,queries,resolveQuerySet:queryset_and_destination_buffer_state:querySetState="valid";destinationState="destroyed"
