@@ -31,6 +31,8 @@
 #include <cstdint>
 #include <optional>
 
+#include "src/tint/utils/containers/vector.h"
+
 namespace tint {
 
 /// Decodes a byte from a base64 encoded character
@@ -55,6 +57,11 @@ inline std::optional<uint8_t> DecodeBase64(char c) {
     }
     return std::nullopt;
 }
+/// DecodeBase64FromComments parses all the comments from the WGSL source string as a base64 byte
+/// stream. Non-base64 characters are skipped
+/// @param wgsl the WGSL source
+/// @return the base64 decoded bytes
+Vector<std::byte, 0> DecodeBase64FromComments(std::string_view wgsl);
 
 }  // namespace tint
 
