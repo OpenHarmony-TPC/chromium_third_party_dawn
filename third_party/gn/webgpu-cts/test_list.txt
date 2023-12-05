@@ -35577,6 +35577,14 @@ webgpu:compat,api,validation,texture,createTexture:invalidTextureBindingViewDime
 webgpu:compat,api,validation,texture,createTexture:invalidTextureBindingViewDimension:dimension="3d";textureBindingViewDimension="cube"
 webgpu:compat,api,validation,texture,createTexture:invalidTextureBindingViewDimension:dimension="3d";textureBindingViewDimension="cube-array"
 webgpu:compat,api,validation,texture,createTexture:invalidTextureBindingViewDimension:dimension="3d";textureBindingViewDimension="3d"
+webgpu:compat,api,validation,texture,createTexture:depthOrArrayLayers_incompatible_with_textureBindingViewDimension:textureBindingViewDimension="2d";depthOrArrayLayers=1
+webgpu:compat,api,validation,texture,createTexture:depthOrArrayLayers_incompatible_with_textureBindingViewDimension:textureBindingViewDimension="2d";depthOrArrayLayers=3
+webgpu:compat,api,validation,texture,createTexture:depthOrArrayLayers_incompatible_with_textureBindingViewDimension:textureBindingViewDimension="2d";depthOrArrayLayers=6
+webgpu:compat,api,validation,texture,createTexture:depthOrArrayLayers_incompatible_with_textureBindingViewDimension:textureBindingViewDimension="2d";depthOrArrayLayers=12
+webgpu:compat,api,validation,texture,createTexture:depthOrArrayLayers_incompatible_with_textureBindingViewDimension:textureBindingViewDimension="cube";depthOrArrayLayers=1
+webgpu:compat,api,validation,texture,createTexture:depthOrArrayLayers_incompatible_with_textureBindingViewDimension:textureBindingViewDimension="cube";depthOrArrayLayers=3
+webgpu:compat,api,validation,texture,createTexture:depthOrArrayLayers_incompatible_with_textureBindingViewDimension:textureBindingViewDimension="cube";depthOrArrayLayers=6
+webgpu:compat,api,validation,texture,createTexture:depthOrArrayLayers_incompatible_with_textureBindingViewDimension:textureBindingViewDimension="cube";depthOrArrayLayers=12
 webgpu:compat,api,validation,texture,cubeArray:cube_array:dimension="cube"
 webgpu:compat,api,validation,texture,cubeArray:cube_array:dimension="cube-array"
 webgpu:examples:test_name:
