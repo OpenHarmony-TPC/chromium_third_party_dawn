@@ -50912,6 +50912,8 @@ webgpu:shader,validation,extension,pointer_composite_access:pointer:case="matrix
 webgpu:shader,validation,extension,pointer_composite_access:pointer:case="struct_member_access_via_pointer"
 webgpu:shader,validation,extension,pointer_composite_access:pointer:case="builtin_struct_modf_via_pointer"
 webgpu:shader,validation,extension,pointer_composite_access:pointer:case="builtin_struct_frexp_via_pointer"
+webgpu:shader,validation,extension,readonly_and_readwrite_storage_textures:var_decl:
+webgpu:shader,validation,extension,readonly_and_readwrite_storage_textures:textureBarrier:
 webgpu:shader,validation,functions,alias_analysis:two_pointers:address_space="private";aliased=true
 webgpu:shader,validation,functions,alias_analysis:two_pointers:address_space="private";aliased=false
 webgpu:shader,validation,functions,alias_analysis:two_pointers:address_space="function";aliased=true
