@@ -43,6 +43,10 @@ Server::Server(langsvr::Session& session) : session_(session) {
             lsp::DocumentSymbolOptions opts;
             return opts;
         }();
+        result.capabilities.references_provider = [] {
+            lsp::ReferenceOptions opts;
+            return opts;
+        }();
         return result;
     });
 
@@ -61,6 +65,7 @@ Server::Server(langsvr::Session& session) : session_(session) {
     // Request handlers
     session.Register([&](const lsp::TextDocumentDefinitionRequest& r) { return Handle(r); });
     session.Register([&](const lsp::TextDocumentDocumentSymbolRequest& r) { return Handle(r); });
+    session.Register([&](const lsp::TextDocumentReferencesRequest& r) { return Handle(r); });
 }
 
 Server::~Server() = default;
