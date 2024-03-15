@@ -29,13 +29,14 @@
 
 #include "langsvr/session.h"
 
+#include "src/tint/lang/wgsl/ls/utils.h"
+
 namespace lsp = langsvr::lsp;
 
 namespace tint::wgsl::ls {
 
 Server::Server(langsvr::Session& session) : session_(session) {
-    session.Register([&](const lsp::InitializeRequest&)
-                         -> langsvr::Result<typename lsp::InitializeRequest::Result> {
+    session.Register([&](const lsp::InitializeRequest&) {
         lsp::InitializeResult result;
         return result;
     });
@@ -44,6 +45,12 @@ Server::Server(langsvr::Session& session) : session_(session) {
         shutting_down_ = true;
         return lsp::Null{};
     });
+
+    session.Register([&](const lsp::TextDocumentDidOpenNotification& n) { return Handle(n); });
+    session.Register([&](const lsp::TextDocumentDidCloseNotification& n) { return Handle(n); });
+    session.Register([&](const lsp::TextDocumentDidChangeNotification& n) { return Handle(n); });
+    session.Register(
+        [&](const lsp::WorkspaceDidChangeConfigurationNotification&) { return langsvr::Success; });
 }
 
 Server::~Server() = default;
