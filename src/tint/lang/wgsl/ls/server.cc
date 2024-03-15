@@ -38,6 +38,7 @@ namespace tint::wgsl::ls {
 Server::Server(langsvr::Session& session) : session_(session) {
     session.Register([&](const lsp::InitializeRequest&) {
         lsp::InitializeResult result;
+        result.capabilities.definition_provider = true;
         result.capabilities.document_symbol_provider = [] {
             lsp::DocumentSymbolOptions opts;
             return opts;
@@ -58,6 +59,7 @@ Server::Server(langsvr::Session& session) : session_(session) {
         [&](const lsp::WorkspaceDidChangeConfigurationNotification&) { return langsvr::Success; });
 
     // Request handlers
+    session.Register([&](const lsp::TextDocumentDefinitionRequest& r) { return Handle(r); });
     session.Register([&](const lsp::TextDocumentDocumentSymbolRequest& r) { return Handle(r); });
 }
 
