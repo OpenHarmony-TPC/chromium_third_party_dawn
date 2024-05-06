@@ -50944,6 +50944,7 @@ webgpu:shader,execution,statement,discard:all:
 webgpu:shader,execution,statement,discard:three_quarters:
 webgpu:shader,execution,statement,discard:function_call:
 webgpu:shader,execution,statement,discard:loop:
+webgpu:shader,execution,statement,discard:continuing:
 webgpu:shader,execution,statement,discard:uniform_read_loop:
 webgpu:shader,execution,statement,discard:derivatives:
 webgpu:shader,execution,statement,increment_decrement:scalar_i32_increment:
