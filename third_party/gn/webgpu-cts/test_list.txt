@@ -33917,6 +33917,14 @@ webgpu:shader,execution,expression,access,array,index:vector:inputSource="storag
 webgpu:shader,execution,expression,access,array,index:vector:inputSource="storage_rw";elementType="vec4f";indexType="u32"
 webgpu:shader,execution,expression,access,array,index:vector:inputSource="storage_rw";elementType="vec4h";indexType="i32"
 webgpu:shader,execution,expression,access,array,index:vector:inputSource="storage_rw";elementType="vec4h";indexType="u32"
+webgpu:shader,execution,expression,access,array,index:matrix:inputSource="const";elementType="f16"
+webgpu:shader,execution,expression,access,array,index:matrix:inputSource="const";elementType="f32"
+webgpu:shader,execution,expression,access,array,index:matrix:inputSource="uniform";elementType="f16"
+webgpu:shader,execution,expression,access,array,index:matrix:inputSource="uniform";elementType="f32"
+webgpu:shader,execution,expression,access,array,index:matrix:inputSource="storage_r";elementType="f16"
+webgpu:shader,execution,expression,access,array,index:matrix:inputSource="storage_r";elementType="f32"
+webgpu:shader,execution,expression,access,array,index:matrix:inputSource="storage_rw";elementType="f16"
+webgpu:shader,execution,expression,access,array,index:matrix:inputSource="storage_rw";elementType="f32"
 webgpu:shader,execution,expression,access,matrix,index:concrete_float_column:inputSource="const";elementType="f32";indexType="i32";columns=2;rows=2
 webgpu:shader,execution,expression,access,matrix,index:concrete_float_column:inputSource="const";elementType="f32";indexType="i32";columns=2;rows=3
 webgpu:shader,execution,expression,access,matrix,index:concrete_float_column:inputSource="const";elementType="f32";indexType="i32";columns=2;rows=4
