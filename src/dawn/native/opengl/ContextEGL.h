@@ -28,10 +28,9 @@
 #ifndef SRC_DAWN_NATIVE_OPENGL_CONTEXTEGL_H_
 #define SRC_DAWN_NATIVE_OPENGL_CONTEXTEGL_H_
 
-#include <EGL/egl.h>
-
 #include <memory>
 
+#include "dawn/common/egl_platform.h"
 #include "dawn/native/opengl/DeviceGL.h"
 #include "dawn/native/opengl/EGLFunctions.h"
 
