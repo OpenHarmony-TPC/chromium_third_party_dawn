@@ -30,11 +30,12 @@
 #include "src/tint/lang/core/ir/transform/add_empty_entry_point.h"
 #include "src/tint/lang/core/ir/transform/remove_terminator_args.h"
 #include "src/tint/lang/hlsl/writer/common/options.h"
+#include "src/tint/lang/hlsl/writer/raise/fxc_polyfill.h"
 #include "src/tint/utils/result/result.h"
 
 namespace tint::hlsl::writer {
 
-Result<SuccessType> Raise(core::ir::Module& module, const Options&) {
+Result<SuccessType> Raise(core::ir::Module& module, const Options& options) {
 #define RUN_TRANSFORM(name, ...)                   \
     do {                                           \
         auto result = name(module, ##__VA_ARGS__); \
@@ -44,6 +45,10 @@ Result<SuccessType> Raise(core::ir::Module& module, const Options&) {
     } while (false)
 
     RUN_TRANSFORM(core::ir::transform::AddEmptyEntryPoint);
+
+    if (options.compiler == Options::Compiler::kFXC) {
+        RUN_TRANSFORM(raise::FxcPolyfill);
+    }
 
     // These transforms need to be run last as various transforms introduce terminator arguments,
     // naming conflicts, and expressions that need to be explicitly not inlined.
