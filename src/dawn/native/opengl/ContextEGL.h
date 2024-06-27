@@ -29,11 +29,13 @@
 #define SRC_DAWN_NATIVE_OPENGL_CONTEXTEGL_H_
 
 #include <memory>
+#include <utility>
 
 #include "dawn/common/NonMovable.h"
 #include "dawn/common/egl_platform.h"
 #include "dawn/native/opengl/DeviceGL.h"
 #include "dawn/native/opengl/EGLFunctions.h"
+#include "partition_alloc/pointers/raw_ptr.h"
 
 namespace dawn::native::opengl {
 
@@ -53,11 +55,23 @@ class ContextEGL : NonMovable {
                           bool useRobustness,
                           bool useANGLETextureSharing);
 
+    // Make the surface used by all MakeCurrent until the scoper gets out of scope.
+    class ScopedMakeSurfaceCurrent : NonMovable {
+      public:
+        ScopedMakeSurfaceCurrent(ContextEGL* context, EGLSurface surface);
+        ~ScopedMakeSurfaceCurrent();
+
+      private:
+        raw_ptr<ContextEGL> mContext;
+    };
+    [[nodiscard]] ScopedMakeSurfaceCurrent MakeSurfaceCurrentScope(EGLSurface surface);
+
     void MakeCurrent();
 
   private:
-    const DisplayEGL* mDisplay;
+    raw_ptr<const DisplayEGL> mDisplay;
     EGLContext mContext = EGL_NO_CONTEXT;
+    EGLSurface mSurface = EGL_NO_SURFACE;
 };
 
 }  // namespace dawn::native::opengl
