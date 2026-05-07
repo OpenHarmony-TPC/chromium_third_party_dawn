@@ -1,0 +1,11 @@
+[
+    {
+        "Name": "Dawn",
+        "License": "BSD-3-Clause",
+        "License File": "LICENSE",
+        "Version Number": "a8d1e554a9bd35b0418ba7fd6b0bc005250a7703",
+        "Owner": "huamengzheng@huawei.com",
+        "Upstream URL": "https://dawn.googlesource.com/dawn.git@a8d1e554a9bd35b0418ba7fd6b0bc005250a7703",
+        "Description": "第三方软件Dawn，WebGPU标准的开源跨平台实现"
+    }
+]
